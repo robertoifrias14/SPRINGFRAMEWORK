@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Spring Framework</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Spring Framework - Funcionalidades</h1>
+      </div>
+    </header>
+
+    <div class="grid">
+      <main class="card">
+
+        <section id="spring-framework">
+          <h2>¿Qué es Spring Framework?</h2>
+          <p>
+            Spring Framework es uno de los frameworks más potentes y ampliamente utilizados en el ecosistema Java,
+            diseñado para facilitar el desarrollo de aplicaciones empresariales, web y de microservicios.
+            Su objetivo principal es reducir el acoplamiento entre componentes y simplificar la configuración
+            y el manejo de dependencias.
+          </p>
+          <p>
+            Spring proporciona módulos especializados como Spring MVC, Spring Data, Spring Security y Spring Boot,
+            cada uno orientado a resolver problemas comunes de forma rápida, clara y productiva.
+          </p>
+        </section>
+        
+        <section id="ioc" style="margin-top:18px">
+          <h2>Inversión de Control (IoC)</h2>
+          <p>
+            La Inversión de Control es un principio que delega la creación y gestión de dependencias hacia un contenedor externo.
+            En Spring, este rol lo cumple el <strong>Spring IoC Container</strong>, lo que promueve un código más modular,
+            mantenible y fácil de probar.
+          </p>
+          <p>
+            En lugar de crear objetos manualmente, el contenedor los administra como <strong>beans</strong> y los entrega
+            a las clases que los necesitan.
+          </p>
+        </section>
+        
+        <section id="inyeccion-dependencias" style="margin-top:18px">
+          <h2>Inyección de Dependencias (DI)</h2>
+          <p>
+            Es la forma en que Spring implementa la IoC. Un <strong>bean</strong> es un objeto administrado por el contenedor,
+            que controla su ciclo de vida y sus dependencias.
+          </p>
+
+          <h3>Formas de aplicar DI</h3>
+          <ul>
+            <li><strong>Inyección por campo:</strong> usando <code>@Autowired</code> directamente en atributos.</li>
+            <li><strong>Inyección por constructor (recomendada):</strong> más legible, segura y fácil de testear.</li>
+            <li><strong>Inyección por setter:</strong> útil cuando la dependencia puede cambiar en tiempo de ejecución.</li>
+          </ul>
+        </section>
+        
+        <section id="spring-boot" style="margin-top:18px">
+          <h2>Spring Boot</h2>
+          <p>
+            Spring Boot es una extensión de Spring que simplifica enormemente la creación de aplicaciones mediante
+            la filosofía de <strong>"convención sobre configuración"</strong>.
+            Permite crear aplicaciones listas para ejecutarse sin necesidad de configuraciones extensas.
+          </p>
+
+          <h3>Ventajas de Spring Boot</h3>
+          <ul>
+            <li>Autoconfiguración inteligente según el contenido del classpath.</li>
+            <li>Servidor web embebido (Tomcat por defecto).</li>
+            <li>Inicio rápido de proyectos.</li>
+            <li>Generación de ejecutables <code>.jar</code> autoejecutables.</li>
+            <li>Eliminación del uso de XML extensos.</li>
+          </ul>
+
+          <h3>Starters de Spring Boot</h3>
+          <p>
+            Los <strong>starters</strong> son paquetes de dependencias preconfiguradas que facilitan el desarrollo.
+          </p>
+
+          <ul>
+            <li><strong>spring-boot-starter-web</strong> – MVC, JSON (Jackson) y servidor embebido.</li>
+            <li><strong>spring-boot-starter-data-jpa</strong> – Persistencia con JPA e Hibernate.</li>
+            <li><strong>spring-boot-starter-security</strong> – Seguridad y autenticación.</li>
+            <li><strong>spring-boot-starter-test</strong> – Pruebas unitarias e integración.</li>
+            <li><strong>spring-boot-starter-thymeleaf</strong> – Motor de plantillas.</li>
+            <li><strong>spring-boot-starter-amqp</strong> – Mensajería con RabbitMQ.</li>
+          </ul>
+        </section>
+        
+        <section id="anotaciones" style="margin-top:18px">
+          <h2>Anotaciones principales de Spring</h2>
+          <p>
+            Las anotaciones son esenciales en Spring, ya que permiten configurar el comportamiento de la aplicación
+            sin necesidad de escribir código repetitivo.
+          </p>
+
+          <h3>Configuración y Beans</h3>
+          <ul>
+            <li><strong>@SpringBootApplication</strong> – Agrupa <code>@Configuration</code>, <code>@EnableAutoConfiguration</code> y <code>@ComponentScan</code>.</li>
+            <li><strong>@Configuration</strong> – Indica una clase de configuración.</li>
+            <li><strong>@Bean</strong> – Registra un bean en el contenedor.</li>
+            <li><strong>@ComponentScan</strong> – Escanea paquetes en busca de componentes.</li>
+          </ul>
+
+          <h3>Inyección de Dependencias</h3>
+          <ul>
+            <li><strong>@Autowired</strong> – Punto de inyección.</li>
+            <li><strong>@Qualifier</strong> – Especifica qué bean usar cuando hay varios del mismo tipo.</li>
+            <li><strong>@Primary</strong> – Indica el bean principal.</li>
+          </ul>
+
+          <h3>Web / Spring MVC</h3>
+          <ul>
+            <li><strong>@Controller</strong></li>
+            <li><strong>@RestController</strong></li>
+            <li><strong>@RequestMapping</strong> y derivados: <code>@GetMapping</code>, <code>@PostMapping</code>…</li>
+            <li><strong>@RequestBody</strong>, <strong>@RequestParam</strong>, <strong>@PathVariable</strong></li>
+            <li><strong>@ResponseStatus</strong></li>
+            <li><strong>@RestControllerAdvice</strong> y <strong>@ExceptionHandler</strong></li>
+          </ul>
+
+          <h3>Configuración Condicional</h3>
+          <ul>
+            <li><strong>@ConditionalOnProperty</strong></li>
+            <li><strong>@ConditionalOnClass</strong></li>
+            <li><strong>@ConditionalOnMissingBean</strong></li>
+          </ul>
+
+          <h3>Perfiles y Alcance</h3>
+          <ul>
+            <li><strong>@Profile</strong> – Define en qué entorno cargar el bean.</li>
+            <li><strong>@Scope</strong> – Define el ciclo de vida (singleton, prototype, request, etc.).</li>
+          </ul>
+        </section>
+
+        <section id="conclusion" style="margin-top:18px">
+          <h2>Conclusión</h2>
+          <p>
+            Spring Framework es una herramienta poderosa para el desarrollo de aplicaciones Java modernas.
+            Su arquitectura modular, el contenedor IoC, la inyección de dependencias y la simplicidad que aporta
+            Spring Boot lo convierten en uno de los frameworks más utilizados a nivel empresarial.
+          </p>
+          <p>
+            Gracias a sus anotaciones, su ecosistema de módulos y su diseño basado en buenas prácticas,
+            Spring permite crear aplicaciones robustas, escalables y fáciles de mantener.
+          </p>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
